@@ -228,6 +228,22 @@ func benchDependency() {
     }
 }
 
+// MARK: - DependencySlice
+
+@MainActor
+func benchDependencySlice() {
+    print("\n=== DependencySlice<[Item], [Item]> ===")
+
+    // nonmutating set: read-modify-writeback through the dependency cache.
+    let slice: DependencySlice<[Item], [Item]> = .init(\.benchDependency, \.self)
+    Harness.run("dep-slice", "1k", "read", maxIters: 20_000) {
+        let _ = slice.wrappedValue
+    }
+    Harness.run("dep-slice", "1k", "write", maxIters: iters(for: 1_000, heavy: true)) {
+        slice.wrappedValue = makeItems(1_000)
+    }
+}
+
 // MARK: - SecureState (Keychain)
 
 @MainActor

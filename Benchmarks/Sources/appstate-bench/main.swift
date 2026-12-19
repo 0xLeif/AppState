@@ -32,6 +32,7 @@ benchSlice()
 benchStoredState()
 benchFileState()
 benchDependency()
+benchDependencySlice()
 if includeKeychain {
     benchKeychain()
 }
