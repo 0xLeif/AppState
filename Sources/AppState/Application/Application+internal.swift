@@ -33,16 +33,19 @@ extension Application {
     }
 
     /// Internal log function.
+    ///
+    /// The message is an autoclosure: when logging is disabled the message expression
+    /// (which may describe an entire state value, O(n) for large values) never runs.
     @MainActor
     static func log(
-        debug message: String,
+        debug message: @autoclosure () -> String,
         fileID: StaticString,
         function: StaticString,
         line: Int,
         column: Int
     ) {
         log(
-            debug: { message },
+            debug: message,
             fileID: fileID,
             function: function,
             line: line,
@@ -79,10 +82,13 @@ extension Application {
     }
 
     /// Internal log function.
+    ///
+    /// The message is an autoclosure so expensive interpolation is skipped when
+    /// logging is disabled.
     @MainActor
     static func log(
         error: any Error,
-        message: String,
+        message: @autoclosure () -> String,
         fileID: StaticString,
         function: StaticString,
         line: Int,
@@ -91,10 +97,11 @@ extension Application {
         guard isLoggingEnabled else { return }
 
         let codeID = codeID(fileID: fileID, function: function, line: line, column: column)
+        let debugMessage = message()
 
         Application.dependency(\.logger).error(
             """
-            \(message) Error: {
+            \(debugMessage) Error: {
                 ❌ \(error)
             } (\(codeID))
             """
