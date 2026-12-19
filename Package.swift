@@ -27,7 +27,7 @@ let package = Package(
     ],
     dependencies: [
         // 2.1.3+: WebAssembly `canImport(Combine)` guards + Linux/WASI collection-cast fix.
-        .package(url: "https://github.com/0xLeif/Cache", from: "2.1.3"),
+        .package(url: "https://github.com/0xLeif/Cache", from: "2.1.4"),
         .package(url: "https://github.com/apple/swift-docc-plugin", from: "1.4.0")
     ],
     targets: [

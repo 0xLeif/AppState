@@ -7,4 +7,5 @@
 
 <!-- hi:index -->
 - [bugs](hi/bugs.md): BUGS (1 criterion)
+- [perf](hi/perf.md): PERF (1 criterion)
 <!-- /hi:index -->

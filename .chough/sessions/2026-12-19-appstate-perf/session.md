@@ -11,7 +11,7 @@ iteration: 1
 callers: []
 native_change: ""
 pr: ""
-criteria: []
+criteria: [PERF-1]
 requirements: []
 cases: []
 design: []
@@ -30,6 +30,8 @@ next: Read scoped intent and native status, then choose the next action within t
 Measure and improve AppState type runtime performance (property-wrapper access, data-size scaling) and keep swift build time low; criteria: benchmark evidence in reports
 
 ## Where it stands
+
+- Cache PRs #32 (perf) and #33 (CI) merged with Leif's typed yes; tag 2.1.4 pushed; AppState manifest bumped to from: 2.1.4
 
 ## Decisions and why
 
